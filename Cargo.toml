@@ -14,3 +14,17 @@ repository = "https://github.com/blas-lapack-rs/cblas-sys"
 readme = "README.md"
 categories = ["external-ffi-bindings", "science"]
 keywords = ["linear-algebra"]
+
+[features]
+
+lp64=[] # force lp64
+ilp64=[] # force ilp64
+
+blas-src = ["dep:blas-src"]
+
+[dependencies]
+
+blas-src = { git = "https://github.com/JyJyJcr/blas-src.git", branch = "ilp64-draft", optional = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(cblas_int_64)'] }
